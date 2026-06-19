@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finova - Sistema Integrado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Lógica de troca de abas principais sem JavaScript */
+        .tab-content { display: none; }
+        #inicio:target, :not(:target) #inicio { display: block; }
+        #financas:target { display: block; }
+        #cartoes:target { display: block; }
+        #perfil:target { display: block; }
+
+        /* Animação ao alternar entre as abas */
+        .tab-content { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(8px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Fundo escuro borrado para os Modais clicáveis */
+        dialog::backdrop {
+            background-color: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(4px);
+        }
+        dialog[open] {
+            animation: scaleUp 0.2s ease-out;
+        }
+        @keyframes scaleUp {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
+
+    <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 p-4">
+        <div class="max-w-md mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center shadow-lg shadow-violet-600/30">
+                    <i class="fa-solid fa-bolt text-white text-sm"></i>
+                </div>
+                <span class="font-black text-xl tracking-tight bg-gradient-to-r from-violet-400 to-fuchsia-500 bg-clip-text text-transparent">finova</span>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-xs text-violet-400">CR</div>
+        </div>
+    </nav>
+
+    <main class="max-w-md mx-auto p-4 pb-24">
+
+        <section id="inicio" class="tab-content space-y-6">
+            <header class="py-2">
+                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Olá, Carlos</p>
+                <h1 class="text-xl font-bold">Resumo da Conta</h1>
+            </header>
+
+            <div class="bg-gradient-to-br from-violet-600 to-indigo-700 rounded-3xl p-6 shadow-xl relative overflow-hidden">
+                <p class="text-xs text-violet-200 uppercase tracking-wide">Saldo Disponível</p>
+                <h2 class="text-3xl font-black mt-1 text-white">R$ 14.820,45</h2>
+                <div class="mt-4 flex items-center gap-1.5 text-xs text-emerald-300 bg-emerald-500/10 w-fit px-2 py-1 rounded-md">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    <span>Rendendo 100% do CDI</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="document.getElementById('modal-pix').showModal()" class="bg-slate-900 p-3 rounded-2xl flex flex-col items-center gap-2 border border-slate-800 hover:border-violet-500 active:scale-95 transition-all">
+                    <i class="fa-solid fa-qrcode text-violet-400 text-lg"></i>
+                    <span class="text-[10px] font-semibold">Pix</span>
+                </button>
+                <button onclick="document.getElementById('modal-pagar').showModal()" class="bg-slate-900 p-3 rounded-2xl flex flex-col items-center gap-2 border border-slate-800 hover:border-fuchsia-500 active:scale-95 transition-all">
+                    <i class="fa-solid fa-barcode text-fuchsia-400 text-lg"></i>
+                    <span class="text-[10px] font-semibold">Pagar</span>
+                </button>
+                <button onclick="document.getElementById('modal-transferir').showModal()" class="bg-slate-900 p-3 rounded-2xl flex flex-col items-center gap-2 border border-slate-800 hover:border-indigo-500 active:scale-95 transition-all">
+                    <i class="fa-solid fa-money-bill-transfer text-indigo-400 text-lg"></i>
+                    <span class="text-[10px] font-semibold">Transferir</span>
+                </button>
+                <button onclick="document.getElementById('modal-guardar').showModal()" class="bg-slate-900 p-3 rounded-2xl flex flex-col items-center gap-2 border border-slate-800 hover:border-cyan-400 active:scale-95 transition-all">
+                    <i class="fa-solid fa-piggy-bank text-cyan-400 text-lg"></i>
+                    <span class="text-[10px] font-semibold">Guardar</span>
+                </button>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <h3 class="font-bold text-sm mb-4">Atividade Recente</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-rose-400 text-xs"><i class="fa-solid fa-utensils"></i></div>
+                            <div><p class="text-xs font-bold">Restaurante Sabor</p><p class="text-[9px] text-slate-500">Débito • Hoje</p></div>
+                        </div>
+                        <span class="text-xs font-bold text-rose-400">- R$ 68,90</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-emerald-400 text-xs"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div><p class="text-xs font-bold">Pix de: Mariana</p><p class="text-[9px] text-slate-500">Conta • Ontem</p></div>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400">+ R$ 1.200,00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="financas" class="tab-content space-y-6">
+            <h1 class="text-xl font-bold">Análise Financeira</h1>
+            
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <p class="text-xs text-slate-400">Gastos este mês</p>
+                <h2 class="text-2xl font-bold text-rose-400">R$ 3.240,00</h2>
+                
+                <div class="mt-6 flex items-end justify-between h-32 gap-2 px-2">
+                    <div class="bg-slate-800 w-full h-[40%] rounded-t-lg"></div>
+                    <div class="bg-slate-800 w-full h-[60%] rounded-t-lg"></div>
+                    <div class="bg-violet-500 w-full h-[90%] rounded-t-lg shadow-lg shadow-violet-500/20"></div>
+                    <div class="bg-slate-800 w-full h-[30%] rounded-t-lg"></div>
+                    <div class="bg-slate-800 w-full h-[50%] rounded-t-lg"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-500 mt-2 px-1">
+                    <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                <h3 class="font-bold text-sm mb-4">Maiores Categorias</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span>Alimentação e Mercado</span><span class="font-bold">45%</span></div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div class="bg-violet-500 h-full w-[45%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span>Transporte / Apps</span><span class="font-bold">25%</span></div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div class="bg-fuchsia-500 h-full w-[25%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cartoes" class="tab-content space-y-6">
+            <h1 class="text-xl font-bold">Meus Cartões</h1>
+            
+            <div class="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 border border-slate-700 rounded-2xl p-6 aspect-[1.58/1] flex flex-col justify-between shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-violet-500/5 rounded-full blur-xl"></div>
+                <div class="flex justify-between items-start">
+                    <div class="w-10 h-7 bg-yellow-500/20 border border-yellow-500/30 rounded-md flex items-center justify-center"><i class="fa-solid fa-microchip text-yellow-500/80 text-lg"></i></div>
+                    <i class="fa-brands fa-mastercard text-white text-3xl opacity-80"></i>
+                </div>
+                <div>
+                    <p class="text-lg tracking-[0.2em] font-mono text-slate-200">•••• •••• •••• 4582</p>
+                    <div class="flex justify-between mt-4">
+                        <span class="text-[10px] uppercase text-slate-400 font-medium tracking-wider">Carlos Ribeiro</span>
+                        <span class="text-[10px] uppercase text-slate-400 font-medium font-mono">08/29</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-2 divide-y divide-slate-800">
+                <button class="w-full p-4 flex justify-between items-center text-left">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-plus text-violet-400"></i><span class="text-xs font-bold">Criar novo cartão virtual</span></div>
+                    <i class="fa-solid fa-chevron-right text-slate-600 text-xs"></i>
+                </button>
+                <button class="w-full p-4 flex justify-between items-center text-left">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-lock text-slate-400"></i><span class="text-xs font-medium">Bloquear cartão temporariamente</span></div>
+                    <i class="fa-solid fa-chevron-right text-slate-600 text-xs"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="perfil" class="tab-content space-y-6">
+            <div class="flex flex-col items-center py-6">
+                <div class="w-20 h-20 rounded-full bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-2xl font-black text-violet-400 mb-3 shadow-lg shadow-violet-600/10">CR</div>
+                <h2 class="font-bold text-base">Carlos Ribeiro</h2>
+                <p class="text-[11px] text-slate-500">Banco Finova (0530) • Ag 0001 • CC 123456-7</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden divide-y divide-slate-800/60">
+                <button class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-850 transition-colors">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-user-shield text-slate-400 text-sm"></i><span class="text-xs">Segurança e Senhas</span></div>
+                    <i class="fa-solid fa-chevron-right text-slate-600 text-xs"></i>
+                </button>
+                <button class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-850 transition-colors">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-circle-question text-slate-400 text-sm"></i><span class="text-xs">Central de Ajuda</span></div>
+                    <i class="fa-solid fa-chevron-right text-slate-600 text-xs"></i>
+                </button>
+                <button class="w-full p-4 flex justify-between items-center text-left text-rose-500 hover:bg-rose-500/5 transition-colors">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-arrow-right-from-bracket text-sm"></i><span class="text-xs font-bold">Sair da Conta</span></div>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <dialog id="modal-pix" class="bg-slate-900 text-slate-100 p-6 rounded-3xl border border-slate-800 w-11/12 max-w-sm">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-camera text-violet-400"></i> Escanear QR Code</h3>
+            <button onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="bg-slate-950 aspect-square rounded-2xl border-2 border-dashed border-violet-500 flex flex-col items-center justify-center relative overflow-hidden">
+            <i class="fa-solid fa-qrcode text-6xl text-slate-800"></i>
+            <p class="text-[10px] text-slate-500 mt-4 px-4 text-center">Aponte a câmera para o QR Code Pix</p>
+        </div>
+    </dialog>
+
+    <dialog id="modal-pagar" class="bg-slate-900 text-slate-100 p-6 rounded-3xl border border-slate-800 w-11/12 max-w-sm">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-barcode text-fuchsia-400"></i> Pagar Boleto</h3>
+            <button onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="text-[11px] text-slate-400 block mb-1.5">Código de barras (47 dígitos)</label>
+                <input type="text" maxlength="47" placeholder="00000.00000 00000.000000 00000.000000 0 00000000000000" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-fuchsia-400 focus:outline-none focus:border-fuchsia-500">
+            </div>
+            <button class="w-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold py-2.5 rounded-xl text-xs transition-colors">Verificar Código</button>
+        </div>
+    </dialog>
+
+    <dialog id="modal-transferir" class="bg-slate-900 text-slate-100 p-6 rounded-3xl border border-slate-800 w-11/12 max-w-sm">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-money-bill-transfer text-indigo-400"></i> Nova Transferência</h3>
+            <button onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Nome do Favorecido</label>
+                <input type="text" placeholder="Ex: Maria Silva" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <div class="col-span-2">
+                    <label class="text-[10px] text-slate-400 block mb-1">CPF</label>
+                    <input type="text" placeholder="000.000.000-00" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 block mb-1">Valor (R$)</label>
+                    <input type="number" placeholder="0,00" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-indigo-400 font-bold focus:outline-none focus:border-indigo-500">
+                </div>
+            </div>
+            <button class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs transition-colors mt-2">Transferir</button>
+        </div>
+    </dialog>
+
+    <dialog id="modal-guardar" class="bg-slate-900 text-slate-100 p-6 rounded-3xl border border-slate-800 w-11/12 max-w-sm">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-piggy-bank text-cyan-400"></i> Cofrinho Integrado</h3>
+            <button onclick="this.closest('dialog').close()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="space-y-4 text-center">
+            <div class="w-14 h-14 bg-cyan-500/10 text-cyan-400 rounded-full flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-coins"></i></div>
+            <div>
+                <p class="text-xs text-slate-400">Valor para poupar</p>
+                <input type="number" placeholder="R$ 0,00" class="w-32 bg-transparent border-b border-slate-700 text-center text-lg font-black text-cyan-400 focus:outline-none focus:border-cyan-400 mt-2 p-1">
+            </div>
+            <button class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs transition-colors">Guardar Economias</button>
+        </div>
+    </dialog>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900/90 backdrop-blur-md border-t border-slate-800 p-2 z-50">
+        <div class="max-w-md mx-auto flex justify-around items-center">
+            <a href="#inicio" class="flex flex-col items-center gap-1 p-2 text-slate-500 active:text-violet-400 focus:text-violet-400">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span class="text-[9px] font-bold">Início</span>
+            </a>
+            <a href="#financas" class="flex flex-col items-center gap-1 p-2 text-slate-500 active:text-violet-400 focus:text-violet-400">
+                <i class="fa-solid fa-chart-pie text-sm"></i>
+                <span class="text-[9px] font-medium">Finanças</span>
+            </a>
+            <a href="#cartoes" class="flex flex-col items-center gap-1 p-2 text-slate-500 active:text-violet-400 focus:text-violet-400">
+                <i class="fa-solid fa-credit-card text-sm"></i>
+                <span class="text-[9px] font-medium">Cartões</span>
+            </a>
+            <a href="#perfil" class="flex flex-col items-center gap-1 p-2 text-slate-500 active:text-violet-400 focus:text-violet-400">
+                <i class="fa-solid fa-circle-user text-sm"></i>
+                <span class="text-[9px] font-medium">Perfil</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
